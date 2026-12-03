@@ -28,7 +28,7 @@ public final class Vector2D {
     return new Vector2D(x + other.x, y + other.y);
   }
 
-  public Vector2D substract(Vector2D other) {
+  public Vector2D subtract(Vector2D other) {
     return new Vector2D(x - other.x, y - other.y);
   }
 
@@ -36,8 +36,8 @@ public final class Vector2D {
     return new Vector2D(x * k, y * k);
   }
 
-  public Vector2D dot(Vector2D other) {
-    return new Vector2D(x * other.x, y * other.y);
+  public double dot(Vector2D other) {
+    return x * other.x + y * other.y;
   }
 
   // z component of the 3D cross product
@@ -54,7 +54,7 @@ public final class Vector2D {
   }
 
   public double distanceTo(Vector2D other) {
-    return substract(other).length();
+    return subtract(other).length();
   }
 
   public double angle() {
