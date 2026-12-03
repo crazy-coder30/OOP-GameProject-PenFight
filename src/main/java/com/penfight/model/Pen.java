@@ -37,12 +37,12 @@ public abstract class Pen extends GameObject {
     return HALF_LENGTH;
   }
 
-  /** Total visible length including both rounded ends. */
+  // Total visible length including both rounded ends.
   public double getLength() {
     return 2 * (HALF_LENGTH + RADIUS);
   }
 
-  /** Rod-like moment of inertia: heavier and longer pens turn more slowly. */
+  // Rod-like moment of inertia: heavier and longer pens turn more slowly.
   public double getMomentOfInertia() {
     double length = getLength();
     return getMass() * length * length / 12.0;
@@ -52,12 +52,12 @@ public abstract class Pen extends GameObject {
     return Vector2D.fromAngle(getAngle());
   }
 
-  /** The writing end (centre of the rounded tip). */
+  // The writing end (centre of the rounded tip)
   public Vector2D getTip() {
     return getPosition().add(getAxis().scale(HALF_LENGTH));
   }
 
-  /** The tail end (centre of the rounded tail). */
+  // The tail end (centre of the rounded tail)
   public Vector2D getTail() {
     return getPosition().subtract(getAxis().scale(HALF_LENGTH));
   }
@@ -70,10 +70,10 @@ public abstract class Pen extends GameObject {
     return spawnAngle;
   }
 
-  /**
-   * True if the point touches the pen, or is within tolerance of it. Any part of
-   * the pen counts.
-   */
+  //
+  // True if the point touches the pen, or is within tolerance of it. Any part of
+  // the pen counts.
+
   public boolean containsPoint(Vector2D point, double tolerance) {
     return Geometry.distanceToSegment(point, getTail(), getTip()) <= RADIUS + tolerance;
   }
@@ -82,18 +82,18 @@ public abstract class Pen extends GameObject {
     return protectionLeft > 0;
   }
 
-  /** True while the pen still slides or spins. */
+  // True while the pen still slides or spins.
   public boolean isMoving() {
     return getVelocity().length() > 0 || getAngularVelocity() != 0;
   }
 
-  /** Gives the pen its shot velocity and points it along the shot. */
+  // Gives the pen its shot velocity and points it along the shot.
   public void launch(Vector2D velocity) {
     setVelocity(velocity);
     setAngularVelocity(0); // the pen keeps its orientation; only physics rotates it later
   }
 
-  /** Back to the original start position with temporary protection. */
+  // Back to the original start position with temporary protection.
   public void respawn() {
     moveTo(spawnPoint);
     setVelocity(Vector2D.ZERO);
