@@ -41,8 +41,8 @@ public final class Vector2D {
   }
 
   // z component of the 3D cross product
-  public Vector2D cross(Vector2D other) {
-    return new Vector2D(x * other.y, y * other.x);
+  public double cross(Vector2D other) {
+    return x * other.y - y * other.x;
   }
 
   public Vector2D perpendicular() {
