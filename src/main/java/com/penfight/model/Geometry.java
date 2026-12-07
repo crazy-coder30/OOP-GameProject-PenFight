@@ -29,7 +29,11 @@ public final class Geometry {
         return p.distanceTo(closestPointOnSegment(p, a, b));
     }
 
+<<<<<<< HEAD
+    // Closest points between segment p1-q1 and segment p2-q2.
+=======
     // Closest points between segment p1-q1 and segment p2-q2
+>>>>>>> 592bcf8e16b3888448f21e741504c809d736bb2a
     public static ClosestPoints closestPoints(Vector2D p1, Vector2D q1, Vector2D p2, Vector2D q2) {
         Vector2D d1 = q1.subtract(p1);
         Vector2D d2 = q2.subtract(p2);
@@ -70,14 +74,22 @@ public final class Geometry {
         return new ClosestPoints(pointA, pointB, pointA.distanceTo(pointB));
     }
 
+<<<<<<< HEAD
+    // Distance from a point to the rectangle (0,0) = (width,height)
+=======
     //Distance from a point to the rectangle (0,0)= (width,height)
+>>>>>>> 592bcf8e16b3888448f21e741504c809d736bb2a
     public static double pointToRectDistance(Vector2D p, double width, double height) {
         double dx = Math.max(Math.max(-p.getX(), p.getX() - width), 0);
         double dy = Math.max(Math.max(-p.getY(), p.getY() - height), 0);
         return Math.hypot(dx, dy);
     }
 
+<<<<<<< HEAD
+    //True if segment a and b touches the rectangle (0,0) = (width,height) 
+=======
     // True if segment a-b touches the rectengles
+>>>>>>> 592bcf8e16b3888448f21e741504c809d736bb2a
     public static boolean segmentIntersectsRect(Vector2D a, Vector2D b, double width, double height) {
         double dx = b.getX() - a.getX();
         double dy = b.getY() - a.getY();
@@ -108,7 +120,11 @@ public final class Geometry {
         return true;
     }
 
+<<<<<<< HEAD
+    //Smallest distance between segment a-b and the rectangle 
+=======
     // Smallest distance between segment a-b and the rectangle 
+>>>>>>> 592bcf8e16b3888448f21e741504c809d736bb2a
     public static double segmentToRectDistance(Vector2D a, Vector2D b, double width, double height) {
         if (segmentIntersectsRect(a, b, width, height)) {
             return 0;
@@ -123,7 +139,11 @@ public final class Geometry {
         return best;
     }
 
+<<<<<<< HEAD
+    // Smallest signed difference between two angles in (-PI, PI)
+=======
     //Smallest signed difference between two angles
+>>>>>>> 592bcf8e16b3888448f21e741504c809d736bb2a
     public static double angleDifference(double from, double to) {
         double difference = (to - from) % (2 * Math.PI);
         if (difference > Math.PI) {
