@@ -2,6 +2,7 @@ package com.penfight.model;
 
 // fix vector can not override
 public final class Vector2D {
+  
   public static final Vector2D ZERO = new Vector2D(0, 0);
   private final double x;
   private final double y;
