@@ -1,0 +1,33 @@
+package com.penfight.physics;
+
+import com.penfight.model.Pen;
+import com.penfight.model.Vector2D;
+
+/**
+ * Turns a mouse drag into a shot (direction, power, speed).
+ * Rules :: 1. The pen goes OPPOSITE to the drag; 2. power grows linearly with the
+ * drag distance; 3. drags shorter than minDrag are ignored and drags longer than
+ * maxDrag are capped. 4. Both limits are configurable.
+ */
+public class ShootingMechanism {
+
+    public static final double DEFAULT_MIN_DRAG = 20.0;
+    public static final double DEFAULT_MAX_DRAG = 150.0;
+
+    private final double minDrag;
+    private final double maxDrag;
+
+    public ShootingMechanism() {
+        this(DEFAULT_MIN_DRAG, DEFAULT_MAX_DRAG);
+    }
+
+    public ShootingMechanism(double minDrag, double maxDrag) {
+        if (minDrag < 0 || maxDrag <= minDrag) {
+            throw new IllegalArgumentException("Need 0 <= minDrag < maxDrag");
+        }
+        this.minDrag = minDrag;
+        this.maxDrag = maxDrag;
+    }
+
+   
+}
