@@ -106,4 +106,72 @@ public class TurnPanel extends VBox {
 
     setText(instruction, instructionFor(engine, shot));
   }
+
+  private String instructionFor(GameEngine engine, Shot shot) {
+    switch (engine.getState()) {
+      case PAUSED:
+        return "Game paused.";
+      case GAME_OVER:
+        return "Time is up!";
+      default:
+        break;
+    }
+    if (!engine.getTurns().isAiming()) {
+      return "Pens are moving... the next turn starts when everything stops.";
+    }
+    if (engine.getAim().isActive()) {
+      return shot.valid() ? "Release the mouse button to shoot!" : "Drag a little further backward to shoot.";
+    }
+    return "Instruction: Drag backward from your pen and release to shoot.";
+  }
+
+  // small helpers that avoid needless UI updates
+
+  private static void setText(Label label, String text) {
+    if (!text.equals(label.getText())) {
+      label.setText(text);
+    }
+  }
+
+  private static void setWarning(Label label, boolean warning) {
+    boolean has = label.getStyleClass().contains("timer-warning");
+    if (warning && !has) {
+      label.getStyleClass().add("timer-warning");
+    } else if (!warning && has) {
+      label.getStyleClass().remove("timer-warning");
+    }
+  }
+
+  private void setTitleColor(String hex) {
+    if (!hex.equals(lastTitleColor)) {
+      lastTitleColor = hex;
+      turnTitle.setStyle("-fx-text-fill: " + hex + ";");
+    }
+  }
+
+  private void setPowerColor(String hex) {
+    if (!hex.equals(lastPowerColor)) {
+      lastPowerColor = hex;
+      powerBar.setStyle("-fx-accent: " + hex + ";");
+    }
+  }
+
+  private static Region spacer() {
+    Region spacer = new Region();
+    HBox.setHgrow(spacer, Priority.ALWAYS);
+    return spacer;
+  }
+
+  /** Converts the aim colour into a CSS hex string. */
+  private static final class AimRendererColor {
+    private AimRendererColor() {
+    }
+
+    static String hex(double power) {
+      javafx.scene.paint.Color c = AimRenderer.powerColor(power);
+      return String.format("#%02x%02x%02x",
+          (int) Math.round(c.getRed() * 255), (int) Math.round(c.getGreen() * 255),
+          (int) Math.round(c.getBlue() * 255));
+    }
+  }
 }
