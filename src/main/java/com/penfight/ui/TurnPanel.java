@@ -55,4 +55,55 @@ public class TurnPanel extends VBox {
     getStyleClass().add("turn-panel");
   }
 
+  // Shows a short status message such as (Ali ran out of time)
+  public void showMessage(String text, double seconds) {
+    message.setText(text);
+    messageSecondsLeft = seconds;
+  }
+
+  // Called every frame.
+  public void update(GameEngine engine, double deltaSeconds) {
+    if (messageSecondsLeft > 0) {
+      messageSecondsLeft -= deltaSeconds;
+      if (messageSecondsLeft <= 0) {
+        message.setText("");
+      }
+    }
+    GameState state = engine.getState();
+    TurnManager turns = engine.getTurns();
+    Player active = turns.getActivePlayer();
+
+    if (state == GameState.READY) {
+      setText(turnTitle, "GET READY");
+      setTitleColor("#fff3c4");
+      setText(instruction, engine.getPlayers().get(0).getName() + " shoots first. Get ready!");
+      setText(powerLabel, "Power: 0%");
+      powerBar.setProgress(0);
+      return;
+    }
+
+    setText(turnTitle, active.getName().toUpperCase() + "'S TURN");
+    setTitleColor(active.getColor().getHex());
+
+    // 10 second countdown
+    if (turns.isAiming()) {
+      int seconds = turns.getSecondsLeft();
+      setText(secondsBig, String.format("%02d", seconds));
+      setText(timeLabel, String.format("Time Remaining: %02d Seconds", seconds));
+      timeBar.setProgress(turns.getTimer().getFraction());
+      setWarning(secondsBig, seconds <= 3);
+    } else {
+      setText(timeLabel, "Shot fired - timer stopped");
+      setWarning(secondsBig, false);
+    }
+
+    // power
+    Shot shot = engine.getAim().isActive() ? engine.getAim().getShot() : Shot.NONE;
+    int percent = shot.powerPercent();
+    setText(powerLabel, "Power: " + percent + "%");
+    powerBar.setProgress(shot.power());
+    setPowerColor(AimRendererColor.hex(shot.power()));
+
+    setText(instruction, instructionFor(engine, shot));
+  }
 }
