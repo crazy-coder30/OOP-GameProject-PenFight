@@ -29,5 +29,23 @@ public class ShootingMechanism {
         this.maxDrag = maxDrag;
     }
 
-   
+    public double getMinDrag() { 
+        return minDrag; 
+    }
+    public double getMaxDrag() { 
+        return maxDrag; 
+    }
+
+    // Shot for a drag from anchor (where the mouse was pressed) to current
+    public Shot calculate(Vector2D anchor, Vector2D current, Pen pen) {
+        Vector2D drag = current.subtract(anchor);
+        double distance = drag.length();
+        if (distance < 1e-9) {
+            return Shot.NONE;
+        }
+        Vector2D direction = drag.scale(-1).normalize();
+        double power = Math.min(distance, maxDrag) / maxDrag;
+        double speed = power * pen.getMaxShotSpeed();
+        return new Shot(direction, power, speed, distance, distance >= minDrag);
+    }
 }
