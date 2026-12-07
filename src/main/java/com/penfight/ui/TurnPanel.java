@@ -162,7 +162,7 @@ public class TurnPanel extends VBox {
     return spacer;
   }
 
-  /** Converts the aim colour into a CSS hex string. */
+  // Converts the aim colour into a CSS hex string.
   private static final class AimRendererColor {
     private AimRendererColor() {
     }
