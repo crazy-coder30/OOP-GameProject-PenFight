@@ -24,19 +24,18 @@ The project is written in **Java 21 with JavaFX 21** as an **Object-Oriented Pro
 
 <div align="center">
 
+[![Watch the PenFight presentation video](docs/screenshots/video-thumbnail.png)](docs/videos/PenFight_Presentation_3min_small.mp4)
 
-
-https://github.com/user-attachments/assets/f17f1243-27f2-4e83-bd5d-8eba2bbd4bc8
-
-
+**[▶ Watch Presentation (3 min)](docs/videos/PenFight_Presentation_3min_small.mp4)** — opens the MP4 stored in this repository; GitHub plays it in its built-in viewer.
 
 </div>
 
 <!--
   The thumbnail and the link above open the video file stored in this repository
-  (docs/videos/PenFight_Presentation_3min_small.mp4); GitHub plays it in its built-in viewer.
-  To use YouTube instead, upload the video and replace BOTH href values with its real URL:
-  https://www.youtube.com/watch?v=YOUR_VIDEO_ID
+  (docs/videos/PenFight_Presentation_3min_small.mp4). GitHub READMEs cannot embed a player
+  from a relative path, so a clickable thumbnail is used instead.
+  Previous embed (GitHub user-attachments upload), kept for reference:
+  https://github.com/user-attachments/assets/f17f1243-27f2-4e83-bd5d-8eba2bbd4bc8
 -->
 
 A three-minute walkthrough of the project, covering:
@@ -53,6 +52,8 @@ A three-minute walkthrough of the project, covering:
 ---
 
 ## Table of Contents
+
+*Also on this page: [Project Presentation Video](#project-presentation-video).*
 
 1. [Overview](#overview)
 2. [Features](#features)
