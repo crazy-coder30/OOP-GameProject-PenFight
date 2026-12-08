@@ -24,9 +24,11 @@ The project is written in **Java 21 with JavaFX 21** as an **Object-Oriented Pro
 
 <div align="center">
 
-[![Watch the PenFight presentation video](docs/screenshots/video-thumbnail.png)](docs/videos/PenFight_Presentation_3min_small.mp4)
+[![PenFight - 3 Minute Project Presentation](docs/screenshots/video-thumbnail.png)](https://www.youtube.com/watch?v=jYQ19HypjjU)
 
-**[▶ Watch Presentation (3 min)](docs/videos/PenFight_Presentation_3min_small.mp4)** — opens the MP4 stored in this repository; GitHub plays it in its built-in viewer.
+**[▶ Watch PenFight Presentation (3 Minutes)](https://www.youtube.com/watch?v=jYQ19HypjjU)**
+
+_A complete walkthrough of PenFight, featuring gameplay, JavaFX, OOP concepts, architecture, and implementation._
 
 </div>
 
@@ -40,20 +42,20 @@ The project is written in **Java 21 with JavaFX 21** as an **Object-Oriented Pro
 
 A three-minute walkthrough of the project, covering:
 
-| Part | Content |
-|---|---|
-| Introduction | What PenFight is, its goal and the technologies used |
-| Features and interface | Player setup, turn system, scoring, effects, menus and setup screens |
-| Gameplay demonstration | Aim → shoot → next turn → penalty, shown in a real match |
-| Inside the game | Physics, shooting, collisions, turns, scoring and the engine |
-| OOP and architecture | `Updatable` → `GameObject` → `Pen` → `StandardPen` / `HeavyPen`, and the nine packages |
-| Challenges and conclusion | Problems solved, what was learned and future ideas |
+| Part                      | Content                                                                                |
+| ------------------------- | -------------------------------------------------------------------------------------- |
+| Introduction              | What PenFight is, its goal and the technologies used                                   |
+| Features and interface    | Player setup, turn system, scoring, effects, menus and setup screens                   |
+| Gameplay demonstration    | Aim → shoot → next turn → penalty, shown in a real match                               |
+| Inside the game           | Physics, shooting, collisions, turns, scoring and the engine                           |
+| OOP and architecture      | `Updatable` → `GameObject` → `Pen` → `StandardPen` / `HeavyPen`, and the nine packages |
+| Challenges and conclusion | Problems solved, what was learned and future ideas                                     |
 
 ---
 
 ## Table of Contents
 
-*Also on this page: [Project Presentation Video](#project-presentation-video).*
+_Also on this page: [Project Presentation Video](#project-presentation-video)._
 
 1. [Overview](#overview)
 2. [Features](#features)
@@ -92,28 +94,28 @@ A three-minute walkthrough of the project, covering:
 
 Every item below exists in the source code.
 
-| Area | What is implemented | Main classes |
-|---|---|---|
-| Local multiplayer | Two players on one screen, Player 1 first | `Player`, `TurnManager` |
-| Player setup | Custom names and one of **6 pen colours** per player (the same colour cannot be chosen twice) | `PlayerSetupView`, `ColorSelector`, `PenColor`, `GameSettings` |
-| Pen model | Large capsule-shaped pen (half length 80, radius 11), with `StandardPen` and `HeavyPen` classes | `Pen`, `StandardPen`, `HeavyPen` |
-| Mouse aiming | Press on **any part** of your own pen, drag backward, release. Aim line, arrow, trajectory dots and power meter | `MouseController`, `AimState`, `AimRenderer` |
-| Fixed pen while aiming | The pen does not move or rotate while you aim; only physics moves it after release | `GameEngine`, `Pen` |
-| Shooting power | Power is proportional to drag distance, clamped between 15 px and 140 px (configurable constructor) | `ShootingMechanism`, `Shot` |
-| Physics | Exponential plus constant friction, spin damping, full stop below a speed threshold, sub-stepped movement (max 1/120 s) | `PenPhysics`, `GameEngine` |
-| Collisions | Capsule-to-capsule collision with contact point, impulse, restitution 0.8 and spin on off-centre hits | `CollisionManager`, `CollisionResult`, `Geometry` |
-| Turn system | Strict alternating turns, next turn only when every pen has stopped | `TurnManager`, `TurnPhase` |
-| Turn timer | 10 seconds per turn, visible countdown, timeout cancels the aim and skips the turn | `TurnTimer`, `TurnPanel` |
-| Scoring | -1 point when a pen fully leaves the table, minimum 0, respawn with protection | `ScoreManager`, `Table`, `Pen` |
-| Match duration | Selectable 3–15 minutes, countdown READY / 3-2-1 / GO | `TimerManager`, `GameSetupView`, `GameSettings` |
-| Effects | Collision burst, shot ring and streaks, respawn ring, floating texts (`-1`, `TIME UP`) | `EffectManager`, `Effect` subclasses |
-| Sound | Sound effects and looping background music, **generated in code** (no audio files) | `SoundManager` |
-| Pause | `P` / `ESC` pause, Pause/Resume/Restart/Menu buttons, auto-pause when the window loses focus | `Game`, `MatchView` |
-| Result screen | Winner (or draw), final score, Rematch and Main Menu | `WinnerView`, `GameResult` |
-| Other screens | Main Menu, How to Play, Settings (sound, music, volume), Match Setup | `MainMenuView`, `HowToPlayView`, `SettingsView`, `GameSetupView` |
-| Tests | JUnit 5 tests for geometry, vectors, pens, table, shooting, physics, collisions, timer, turns, engine flow and scoring | `src/test/java` |
+| Area                   | What is implemented                                                                                                     | Main classes                                                     |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Local multiplayer      | Two players on one screen, Player 1 first                                                                               | `Player`, `TurnManager`                                          |
+| Player setup           | Custom names and one of **6 pen colours** per player (the same colour cannot be chosen twice)                           | `PlayerSetupView`, `ColorSelector`, `PenColor`, `GameSettings`   |
+| Pen model              | Large capsule-shaped pen (half length 80, radius 11), with `StandardPen` and `HeavyPen` classes                         | `Pen`, `StandardPen`, `HeavyPen`                                 |
+| Mouse aiming           | Press on **any part** of your own pen, drag backward, release. Aim line, arrow, trajectory dots and power meter         | `MouseController`, `AimState`, `AimRenderer`                     |
+| Fixed pen while aiming | The pen does not move or rotate while you aim; only physics moves it after release                                      | `GameEngine`, `Pen`                                              |
+| Shooting power         | Power is proportional to drag distance, clamped between 15 px and 140 px (configurable constructor)                     | `ShootingMechanism`, `Shot`                                      |
+| Physics                | Exponential plus constant friction, spin damping, full stop below a speed threshold, sub-stepped movement (max 1/120 s) | `PenPhysics`, `GameEngine`                                       |
+| Collisions             | Capsule-to-capsule collision with contact point, impulse, restitution 0.8 and spin on off-centre hits                   | `CollisionManager`, `CollisionResult`, `Geometry`                |
+| Turn system            | Strict alternating turns, next turn only when every pen has stopped                                                     | `TurnManager`, `TurnPhase`                                       |
+| Turn timer             | 10 seconds per turn, visible countdown, timeout cancels the aim and skips the turn                                      | `TurnTimer`, `TurnPanel`                                         |
+| Scoring                | -1 point when a pen fully leaves the table, minimum 0, respawn with protection                                          | `ScoreManager`, `Table`, `Pen`                                   |
+| Match duration         | Selectable 3–15 minutes, countdown READY / 3-2-1 / GO                                                                   | `TimerManager`, `GameSetupView`, `GameSettings`                  |
+| Effects                | Collision burst, shot ring and streaks, respawn ring, floating texts (`-1`, `TIME UP`)                                  | `EffectManager`, `Effect` subclasses                             |
+| Sound                  | Sound effects and looping background music, **generated in code** (no audio files)                                      | `SoundManager`                                                   |
+| Pause                  | `P` / `ESC` pause, Pause/Resume/Restart/Menu buttons, auto-pause when the window loses focus                            | `Game`, `MatchView`                                              |
+| Result screen          | Winner (or draw), final score, Rematch and Main Menu                                                                    | `WinnerView`, `GameResult`                                       |
+| Other screens          | Main Menu, How to Play, Settings (sound, music, volume), Match Setup                                                    | `MainMenuView`, `HowToPlayView`, `SettingsView`, `GameSetupView` |
+| Tests                  | JUnit 5 tests for geometry, vectors, pens, table, shooting, physics, collisions, timer, turns, engine flow and scoring  | `src/test/java`                                                  |
 
-> **Note on pen selection.** The Player Setup screen lets each player choose a **pen colour**. `HeavyPen` is implemented and unit-tested, but the current `MatchSession` creates a `StandardPen` for both players, so a pen *type* selector is not part of the UI yet (see [Future Improvements](#future-improvements)).
+> **Note on pen selection.** The Player Setup screen lets each player choose a **pen colour**. `HeavyPen` is implemented and unit-tested, but the current `MatchSession` creates a `StandardPen` for both players, so a pen _type_ selector is not part of the UI yet (see [Future Improvements](#future-improvements)).
 
 > **Note on player count.** The UI is a 2-player game. `TurnManager` and `GameEngine` already work with a list of players in sequential order, but `GameResult`, `MatchSession` and the setup screens are written for two players.
 
@@ -144,18 +146,18 @@ Every item below exists in the source code.
 
 Everything is played with the **mouse**; the keyboard is only used for pausing and for typing player names.
 
-| Input | Action |
-|---|---|
-| **Left mouse – press** on your own pen (any part: tip, middle, tail) | Start aiming (only on your turn, only on your pen) |
-| **Left mouse – drag** | Set direction and power. The pen goes in the **opposite** direction of the drag |
-| **Left mouse – release** | Shoot (if the drag is at least 15 px) |
-| **Right mouse button** while dragging | Cancel the aim |
-| Drag shorter than 15 px | No shot; the turn continues |
-| Drag longer than 140 px | Power is clamped at 100 % |
-| Click on the other player's pen, or while pens move | Ignored |
-| **P** or **ESC** | Pause / resume |
-| Window loses focus | Match pauses automatically, aim is cancelled |
-| Bottom bar buttons | Pause, Resume, Restart, Menu |
+| Input                                                                | Action                                                                          |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| **Left mouse – press** on your own pen (any part: tip, middle, tail) | Start aiming (only on your turn, only on your pen)                              |
+| **Left mouse – drag**                                                | Set direction and power. The pen goes in the **opposite** direction of the drag |
+| **Left mouse – release**                                             | Shoot (if the drag is at least 15 px)                                           |
+| **Right mouse button** while dragging                                | Cancel the aim                                                                  |
+| Drag shorter than 15 px                                              | No shot; the turn continues                                                     |
+| Drag longer than 140 px                                              | Power is clamped at 100 %                                                       |
+| Click on the other player's pen, or while pens move                  | Ignored                                                                         |
+| **P** or **ESC**                                                     | Pause / resume                                                                  |
+| Window loses focus                                                   | Match pauses automatically, aim is cancelled                                    |
+| Bottom bar buttons                                                   | Pause, Resume, Restart, Menu                                                    |
 
 **Power examples** (`power = min(drag, 140) / 140`): drag 20 px ≈ 14 %, 60 px ≈ 43 %, 120 px ≈ 86 %. Speed = `power × pen.getMaxShotSpeed()`.
 
@@ -169,31 +171,31 @@ All screenshots below were captured from the running game (1240 × 860 window).
 
 ### Menus and setup screens
 
-| | |
-|---|---|
-| ![Main Menu](docs/screenshots/main-menu.png)<br>*Main Menu – Play Game, How to Play, Settings, Exit Game.* | ![Player Setup](docs/screenshots/player-setup.png)<br>*Player Setup – names and pen colour selection (`ColorSelector`) for both players.* |
-| ![Game Setup](docs/screenshots/game-setup.png)<br>*Match Setup – match duration (3–15 minutes).* | ![How to Play](docs/screenshots/how-to-play.png)<br>*How to Play – goal, mouse shooting, turn timer, scoring.* |
-| ![Settings](docs/screenshots/settings.png)<br>*Settings – sound effects, background music and volume.* | ![Winner Screen](docs/screenshots/winner-screen.png)<br>*Winner Screen – result headline, final score, Rematch and Main Menu.* |
+|                                                                                                            |                                                                                                                                           |
+| ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Main Menu](docs/screenshots/main-menu.png)<br>_Main Menu – Play Game, How to Play, Settings, Exit Game._ | ![Player Setup](docs/screenshots/player-setup.png)<br>_Player Setup – names and pen colour selection (`ColorSelector`) for both players._ |
+| ![Game Setup](docs/screenshots/game-setup.png)<br>_Match Setup – match duration (3–15 minutes)._           | ![How to Play](docs/screenshots/how-to-play.png)<br>_How to Play – goal, mouse shooting, turn timer, scoring._                            |
+| ![Settings](docs/screenshots/settings.png)<br>_Settings – sound effects, background music and volume._     | ![Winner Screen](docs/screenshots/winner-screen.png)<br>_Winner Screen – result headline, final score, Rematch and Main Menu._            |
 
 ### Match screens
 
 ![Match screen](docs/screenshots/match-screen.png)
-*Match Screen – score bar with active-player highlight, match timer, turn panel, wooden table and bottom control bar.*
+_Match Screen – score bar with active-player highlight, match timer, turn panel, wooden table and bottom control bar._
 
 ![Countdown](docs/screenshots/countdown.png)
-*Countdown – READY / 3 / 2 / 1 before Player 1's first turn.*
+_Countdown – READY / 3 / 2 / 1 before Player 1's first turn._
 
 ![Aiming indicator](docs/screenshots/aiming-indicator.png)
-*Aiming – the pen stays still while the aim line, arrow, trajectory dots and power meter follow the mouse. The Turn Panel shows `Power: 60%`.*
+_Aiming – the pen stays still while the aim line, arrow, trajectory dots and power meter follow the mouse. The Turn Panel shows `Power: 60%`._
 
 ![Turn switch](docs/screenshots/turn-switch.png)
-*Turn change – `PLAYER 2'S TURN` splash; the countdown restarts at 10.*
+_Turn change – `PLAYER 2'S TURN` splash; the countdown restarts at 10._
 
 ![Collision and penalty](docs/screenshots/collision-and-penalty.png)
-*Collision and penalty – the hit pen left the table (`-1`), respawned with a protection ring, and the message appears in the Turn Panel.*
+_Collision and penalty – the hit pen left the table (`-1`), respawned with a protection ring, and the message appears in the Turn Panel._
 
 ![Paused](docs/screenshots/paused.png)
-*Paused – the turn timer and match timer are frozen.*
+_Paused – the turn timer and match timer are frozen._
 
 ### Pen and colour selection UI
 
@@ -203,18 +205,18 @@ The pen colour selector is part of the Player Setup screen (see above): six roun
 
 ## Pen Types and Game Objects
 
-| Blue `StandardPen` | Red `StandardPen` |
-|---|---|
+| Blue `StandardPen`                                 | Red `StandardPen`                                |
+| -------------------------------------------------- | ------------------------------------------------ |
 | ![Blue pen](docs/screenshots/pen-blue-closeup.png) | ![Red pen](docs/screenshots/pen-red-closeup.png) |
 
 Both pens in a match are drawn by one class, `PenRenderer`, using the colour chosen in Player Setup (barrel, ink tube, band, clip, ribbed grip, cone, metal tip, gloss, outline and layered shadow).
 
 ### Pen classes and their values
 
-| Class | Mass (`getMass`) | Max shot speed (`getMaxShotSpeed`) | Length | Radius | Used in a match? |
-|---|---|---|---|---|---|
-| `StandardPen` | 1.0 | 1150 | 182 (80 + 80 + 2 × 11 rounded ends) | 11 | Yes – both players |
-| `HeavyPen` | 1.5 | 950 | 182 | 11 | No – implemented and unit-tested, not selectable in the UI yet |
+| Class         | Mass (`getMass`) | Max shot speed (`getMaxShotSpeed`) | Length                              | Radius | Used in a match?                                               |
+| ------------- | ---------------- | ---------------------------------- | ----------------------------------- | ------ | -------------------------------------------------------------- |
+| `StandardPen` | 1.0              | 1150                               | 182 (80 + 80 + 2 × 11 rounded ends) | 11     | Yes – both players                                             |
+| `HeavyPen`    | 1.5              | 950                                | 182                                 | 11     | No – implemented and unit-tested, not selectable in the UI yet |
 
 Shared by all pens (`Pen`): moment of inertia = `mass × length² / 12`, protection time 2 s after respawn, grab tolerance of 14 px (`GameEngine.GRAB_TOLERANCE`).
 
@@ -222,13 +224,13 @@ A heavier pen is pushed less by a hit (inverse-mass impulse) and has more rotati
 
 ### Other game objects
 
-| Class | Role |
-|---|---|
-| `Table` | 1000 × 560 playing surface, spawn points at 30 % / 70 % of the width, `isFullyOutside(Pen)` test |
-| `Player` | Name, `PenColor` and the player's `Pen` |
-| `PlayerProfile` | Immutable record (name + colour) used by settings |
-| `Vector2D` | Immutable 2D vector (add, subtract, scale, normalize, cross, perpendicular, angle, `fromAngle`) |
-| `Geometry` | Static helpers: closest points of two segments, point/segment/rectangle distances, `angleDifference` |
+| Class           | Role                                                                                                 |
+| --------------- | ---------------------------------------------------------------------------------------------------- |
+| `Table`         | 1000 × 560 playing surface, spawn points at 30 % / 70 % of the width, `isFullyOutside(Pen)` test     |
+| `Player`        | Name, `PenColor` and the player's `Pen`                                                              |
+| `PlayerProfile` | Immutable record (name + colour) used by settings                                                    |
+| `Vector2D`      | Immutable 2D vector (add, subtract, scale, normalize, cross, perpendicular, angle, `fromAngle`)      |
+| `Geometry`      | Static helpers: closest points of two segments, point/segment/rectangle distances, `angleDifference` |
 
 ### How inheritance and polymorphism are used
 
@@ -248,14 +250,14 @@ public class HeavyPen    extends Pen { getMass() -> 1.5;  getMaxShotSpeed() -> 9
 
 ## Technologies Used
 
-| Technology | Version / detail | Source |
-|---|---|---|
-| Java | 21 (`maven.compiler.release` = 21) | `pom.xml` |
-| JavaFX | `javafx-controls` 21.0.5 (Canvas, `AnimationTimer`, scene graph, CSS) | `pom.xml` |
-| Maven | build tool; `javafx-maven-plugin` 0.0.8 (main class `com.penfight.Main`), `maven-compiler-plugin` 3.13.0, `maven-surefire-plugin` 3.2.5 | `pom.xml` |
-| JUnit Jupiter | 5.10.2 (test scope) | `pom.xml` |
-| Java Sound API | `javax.sound.sampled.Clip` for generated effects and music | `SoundManager` |
-| CSS | JavaFX stylesheet `src/main/resources/css/style.css` | resources |
+| Technology     | Version / detail                                                                                                                        | Source         |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| Java           | 21 (`maven.compiler.release` = 21)                                                                                                      | `pom.xml`      |
+| JavaFX         | `javafx-controls` 21.0.5 (Canvas, `AnimationTimer`, scene graph, CSS)                                                                   | `pom.xml`      |
+| Maven          | build tool; `javafx-maven-plugin` 0.0.8 (main class `com.penfight.Main`), `maven-compiler-plugin` 3.13.0, `maven-surefire-plugin` 3.2.5 | `pom.xml`      |
+| JUnit Jupiter  | 5.10.2 (test scope)                                                                                                                     | `pom.xml`      |
+| Java Sound API | `javax.sound.sampled.Clip` for generated effects and music                                                                              | `SoundManager` |
+| CSS            | JavaFX stylesheet `src/main/resources/css/style.css`                                                                                    | resources      |
 
 There are no image or audio files in the game itself: pens, table and effects are drawn in code on a `Canvas`, and all sounds are synthesized as samples at runtime. The only media files in the repository are the documentation screenshots and the presentation video in `docs/`.
 
@@ -391,13 +393,13 @@ PenFight/
 
 ## Installation and Requirements
 
-| Requirement | Details |
-|---|---|
-| JDK | **JDK 21** (the build uses `release 21`) |
-| Maven | Maven 3.9+ (or Maven Daemon `mvnd`). JavaFX is downloaded by Maven – no manual JavaFX SDK is needed |
-| JavaFX | 21.0.5 via the `org.openjfx:javafx-controls` dependency |
-| Internet | Needed on the first build to download dependencies |
-| IDE | IntelliJ IDEA (recommended) or VS Code with the "Extension Pack for Java" |
+| Requirement | Details                                                                                             |
+| ----------- | --------------------------------------------------------------------------------------------------- |
+| JDK         | **JDK 21** (the build uses `release 21`)                                                            |
+| Maven       | Maven 3.9+ (or Maven Daemon `mvnd`). JavaFX is downloaded by Maven – no manual JavaFX SDK is needed |
+| JavaFX      | 21.0.5 via the `org.openjfx:javafx-controls` dependency                                             |
+| Internet    | Needed on the first build to download dependencies                                                  |
+| IDE         | IntelliJ IDEA (recommended) or VS Code with the "Extension Pack for Java"                           |
 
 **Clone and open**
 
@@ -406,7 +408,7 @@ git clone https://github.com/crazy-coder30/OOP-GameProject-PenFight.git
 cd OOP-GameProject-PenFight
 ```
 
-Open the folder that contains `pom.xml` (IntelliJ: *File → Open → select `pom.xml` → Open as Project*; VS Code: *File → Open Folder*).
+Open the folder that contains `pom.xml` (IntelliJ: _File → Open → select `pom.xml` → Open as Project_; VS Code: _File → Open Folder_).
 
 Check your tools:
 
@@ -424,14 +426,14 @@ The main class is `com.penfight.Main`; the pom configures it for the JavaFX Mave
 ### 1. IntelliJ IDEA
 
 1. Open the project (`pom.xml`) and wait for Maven to import.
-2. Set *File → Project Structure → SDK* to JDK 21.
+2. Set _File → Project Structure → SDK_ to JDK 21.
 3. Open the **Maven** tool window → `PenFight → Plugins → javafx → javafx:run` and double-click it.
 
 (Running `Main` with the green arrow also needs JavaFX VM options, so prefer the Maven goal.)
 
 ### 2. VS Code
 
-1. Install JDK 21 and the *Extension Pack for Java* (it includes Maven support).
+1. Install JDK 21 and the _Extension Pack for Java_ (it includes Maven support).
 2. Open the project folder and let it import the Maven project.
 3. In the integrated terminal run:
 
@@ -457,32 +459,39 @@ With Maven Daemon the same goals work: `mvnd clean javafx:run`, `mvnd test`, `mv
 ## OOP Concepts Demonstrated
 
 ### Encapsulation
+
 Data is private and exposed through small methods or not at all.
+
 - `GameSettings` validates input: `setDurationMinutes` throws `IllegalArgumentException` outside 3–15, `setVolume` clamps to 0–1, `setPlayers` rejects equal colours.
 - `TurnTimer` keeps `remaining` private and offers `tick`, `reset`, `isExpired`, `getSecondsLeft`, `getFraction`.
 - `TurnManager`, `AimState`, `ScoreManager` (`Map<Player,Integer>` hidden, minimum 0 enforced) and `Pen` (spawn point, protection time) keep their state private.
 - `Vector2D` and `Shot` are **immutable** (final fields / record).
 
 ### Abstraction
-Callers use *what* something does, not *how*.
+
+Callers use _what_ something does, not _how_.
+
 - `GameEngine` exposes `canGrab`, `beginAim`, `updateAim`, `releaseAim`, `cancelAim`; `MouseController` never touches physics.
 - `ShootingMechanism.calculate(anchor, current, pen)` hides the formulas behind one call returning a `Shot`.
 - `Renderer.render(gc, engine)` hides how each layer is drawn.
 
 ### Interfaces
-| Interface | Implemented by | Purpose |
-|---|---|---|
-| `Updatable` | `GameObject` (→ `Pen`), `Effect` (→ all effects), `EffectManager` | Anything that changes over time: `update(double deltaSeconds)` |
-| `GameEventListener` (all methods `default`) | `SoundManager`, `EffectManager`, `MatchSession.StatusMessages` | Observer pattern: `onShot`, `onCollision`, `onPenOut`, `onTurnStart`, `onTurnTick`, `onTurnTimeout`, `onMatchStart`, `onMatchEnd`, `onCountdownTick` |
-| `View` | `MainMenuView`, `PlayerSetupView`, `GameSetupView`, `HowToPlayView`, `SettingsView`, `MatchView`, `WinnerView` | A screen that `ScreenNavigator` can show |
+
+| Interface                                   | Implemented by                                                                                                 | Purpose                                                                                                                                              |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Updatable`                                 | `GameObject` (→ `Pen`), `Effect` (→ all effects), `EffectManager`                                              | Anything that changes over time: `update(double deltaSeconds)`                                                                                       |
+| `GameEventListener` (all methods `default`) | `SoundManager`, `EffectManager`, `MatchSession.StatusMessages`                                                 | Observer pattern: `onShot`, `onCollision`, `onPenOut`, `onTurnStart`, `onTurnTick`, `onTurnTimeout`, `onMatchStart`, `onMatchEnd`, `onCountdownTick` |
+| `View`                                      | `MainMenuView`, `PlayerSetupView`, `GameSetupView`, `HowToPlayView`, `SettingsView`, `MatchView`, `WinnerView` | A screen that `ScreenNavigator` can show                                                                                                             |
 
 ### Abstract classes
+
 - `GameObject` – position, velocity, angle, angular velocity; `getRadius()` is abstract.
 - `Pen` – abstract `getMass()` and `getMaxShotSpeed()`.
 - `Effect` – shared lifetime/progress; subclasses implement drawing.
 - `Renderer` – abstract `render(GraphicsContext, GameEngine)`.
 
 ### Inheritance
+
 ```
 Updatable
  ├── GameObject ── Pen ── StandardPen
@@ -490,9 +499,11 @@ Updatable
  └── Effect ── CollisionEffect | RespawnEffect | FloatingTextEffect | ShotEffect
 Renderer ── TableRenderer | PenRenderer | AimRenderer | EffectRenderer | HudRenderer
 ```
+
 JavaFX inheritance is also used: `Main extends Application`, `ColorSelector extends FlowPane`, `TurnPanel extends VBox`.
 
 ### Polymorphism
+
 - `GameEngine` stores pens in `List<Updatable>` and calls `update(step)` on all of them without knowing the concrete type.
 - `MatchSession` holds `List<Renderer>` (`TableRenderer`, `PenRenderer`, `AimRenderer`, `EffectRenderer`, `HudRenderer`) and calls `render` on each, in drawing order.
 - `EffectManager` holds `List<Effect>`; each effect draws itself differently.
@@ -501,12 +512,14 @@ JavaFX inheritance is also used: `Main extends Application`, `ColorSelector exte
 - Pen collisions use `Pen.getMass()` – `StandardPen` and `HeavyPen` behave differently.
 
 ### Composition
+
 - `GameEngine` **has** `Table`, `List<Player>`, `PenPhysics`, `CollisionManager`, `ShootingMechanism`, `ScoreManager`, `TimerManager`, `TurnManager`, `AimState`.
 - `TurnManager` has a `TurnTimer`; `Player` has a `Pen`.
 - `MatchSession` has `GameEngine`, `EffectManager`, renderers, `GameLoop`, `MatchView`, `MouseController`.
 - `Game` has `ScreenNavigator`, `GameSettings`, `SoundManager`, `GameController`.
 
 ### Method overriding
+
 - `Pen.onUpdate(double)` overrides the hook `GameObject.onUpdate` (protection countdown).
 - `StandardPen` / `HeavyPen` override `getMass()` and `getMaxShotSpeed()`; `getRadius()` is supplied by `Pen`.
 - Template method: `GameObject.update` is `final` and calls the overridable `onUpdate`.
@@ -514,6 +527,7 @@ JavaFX inheritance is also used: `Main extends Application`, `ColorSelector exte
 - Every `Renderer` subclass overrides `render`; every `View` implements `getRoot`/its interface methods.
 
 ### Method overloading and constructor overloading
+
 - `GameEngine(Table, List<Player>, int)` and `GameEngine(Table, List<Player>, int, ShootingMechanism, TurnTimer)`.
 - `ShootingMechanism()` (defaults 15 / 140) and `ShootingMechanism(double minDrag, double maxDrag)`.
 - `TurnTimer()` (10 s) and `TurnTimer(double turnSeconds)`.
@@ -524,52 +538,52 @@ JavaFX inheritance is also used: `Main extends Application`, `ColorSelector exte
 
 ### Package overview
 
-| Package | Responsibility |
-|---|---|
-| `com.penfight` | `Main` – JavaFX entry point, creates `Game` |
-| `core` | Game flow and the rules engine: `Game`, `MatchSession`, `GameEngine`, `GameLoop`, turn classes, settings, state, result, events |
-| `model` | Pure data and geometry: pens, player, table, vectors, colours |
-| `physics` | Friction, shooting calculation, collisions (no JavaFX) |
-| `controller` | `GameController` – UI actions to `Game` |
-| `manager` | `ScoreManager`, `TimerManager`, `SoundManager` |
-| `input.mouse` | `MouseController` – JavaFX mouse events to engine calls |
-| `render` | Canvas drawing of the table, pens, aim indicator, effects, HUD text |
-| `effect` | Visual effects and the `EffectManager` |
-| `ui` | All screens, `TurnPanel`, `ColorSelector`, `UiFactory`, `ScreenNavigator` |
+| Package        | Responsibility                                                                                                                  |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `com.penfight` | `Main` – JavaFX entry point, creates `Game`                                                                                     |
+| `core`         | Game flow and the rules engine: `Game`, `MatchSession`, `GameEngine`, `GameLoop`, turn classes, settings, state, result, events |
+| `model`        | Pure data and geometry: pens, player, table, vectors, colours                                                                   |
+| `physics`      | Friction, shooting calculation, collisions (no JavaFX)                                                                          |
+| `controller`   | `GameController` – UI actions to `Game`                                                                                         |
+| `manager`      | `ScoreManager`, `TimerManager`, `SoundManager`                                                                                  |
+| `input.mouse`  | `MouseController` – JavaFX mouse events to engine calls                                                                         |
+| `render`       | Canvas drawing of the table, pens, aim indicator, effects, HUD text                                                             |
+| `effect`       | Visual effects and the `EffectManager`                                                                                          |
+| `ui`           | All screens, `TurnPanel`, `ColorSelector`, `UiFactory`, `ScreenNavigator`                                                       |
 
 ### Class responsibilities
 
 **Entry and flow (`com.penfight`, `core`, `controller`)**
 
-| Class | Responsibility |
-|---|---|
-| `Main` | `extends Application`; creates `Game` and shows the main menu |
-| `Game` | Owns stage, scene, `ScreenNavigator`, `GameSettings`, `SoundManager`; show methods for every screen; pause/resume; P/ESC key filter; auto-pause on focus loss; shutdown |
-| `GameController` | `onPlay`, `onStartMatch`, `onPause`, `onRestart`, `onRematch`, `onMainMenu`, … – forwards UI events to `Game` |
-| `MatchSession` | Builds one match: table, two `StandardPen` players, engine, renderers, `GameLoop`, `MouseController`; inner `StatusMessages` listener; releases everything on stop |
-| `GameEngine` | The rules: countdown → playing, sub-stepped physics, collisions, out-of-table scoring, turn flow, mouse API, pause/resume, match end |
-| `GameLoop` | Wraps `AnimationTimer`, caps delta time at 0.05 s |
-| `GameSettings` | Duration, sound, music, volume, both player profiles (with validation) |
-| `GameState` | Enum of screen/match states (`MENU`, `READY`, `PLAYING`, `PAUSED`, `GAME_OVER`, …) |
-| `GameResult` | Final scores, winner / draw, headline text |
-| `GameEventListener` | Observer interface with default methods |
-| `Updatable` | Time-step interface |
-| `TurnManager` | Active player, `TurnPhase`, `tickAiming`, `shotFired`, `advance`, turn number |
-| `TurnPhase` | Enum `AIMING`, `MOVING` |
-| `TurnTimer` | 10-second countdown |
-| `AimState` | Current drag: active flag, anchor, current point, calculated `Shot` |
+| Class               | Responsibility                                                                                                                                                          |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Main`              | `extends Application`; creates `Game` and shows the main menu                                                                                                           |
+| `Game`              | Owns stage, scene, `ScreenNavigator`, `GameSettings`, `SoundManager`; show methods for every screen; pause/resume; P/ESC key filter; auto-pause on focus loss; shutdown |
+| `GameController`    | `onPlay`, `onStartMatch`, `onPause`, `onRestart`, `onRematch`, `onMainMenu`, … – forwards UI events to `Game`                                                           |
+| `MatchSession`      | Builds one match: table, two `StandardPen` players, engine, renderers, `GameLoop`, `MouseController`; inner `StatusMessages` listener; releases everything on stop      |
+| `GameEngine`        | The rules: countdown → playing, sub-stepped physics, collisions, out-of-table scoring, turn flow, mouse API, pause/resume, match end                                    |
+| `GameLoop`          | Wraps `AnimationTimer`, caps delta time at 0.05 s                                                                                                                       |
+| `GameSettings`      | Duration, sound, music, volume, both player profiles (with validation)                                                                                                  |
+| `GameState`         | Enum of screen/match states (`MENU`, `READY`, `PLAYING`, `PAUSED`, `GAME_OVER`, …)                                                                                      |
+| `GameResult`        | Final scores, winner / draw, headline text                                                                                                                              |
+| `GameEventListener` | Observer interface with default methods                                                                                                                                 |
+| `Updatable`         | Time-step interface                                                                                                                                                     |
+| `TurnManager`       | Active player, `TurnPhase`, `tickAiming`, `shotFired`, `advance`, turn number                                                                                           |
+| `TurnPhase`         | Enum `AIMING`, `MOVING`                                                                                                                                                 |
+| `TurnTimer`         | 10-second countdown                                                                                                                                                     |
+| `AimState`          | Current drag: active flag, anchor, current point, calculated `Shot`                                                                                                     |
 
 **Model (`model`)**: `GameObject`, `Pen`, `StandardPen`, `HeavyPen`, `Player`, `PlayerProfile`, `PenColor`, `Table`, `Vector2D`, `Geometry` (see [Pen Types](#pen-types-and-game-objects)).
 
 **Physics (`physics`)**
 
-| Class | Responsibility |
-|---|---|
-| `ShootingMechanism` | Drag → `Shot` (direction = opposite of drag, power, speed, validity); configurable min/max drag |
-| `Shot` | Immutable result record with `velocity()` and `powerPercent()` |
-| `PenPhysics` | `applyFriction` (speed × e^(-1.9·dt), then −110·dt; stop below 6; spin damping 3), `isAtRest`, `estimateTravelDistance` |
-| `CollisionManager` | `overlaps`, `resolve(Pen, Pen)` – segment distance, impulse with restitution 0.8, spin, positional correction |
-| `CollisionResult` | Record: collided, impact speed, contact point |
+| Class               | Responsibility                                                                                                          |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `ShootingMechanism` | Drag → `Shot` (direction = opposite of drag, power, speed, validity); configurable min/max drag                         |
+| `Shot`              | Immutable result record with `velocity()` and `powerPercent()`                                                          |
+| `PenPhysics`        | `applyFriction` (speed × e^(-1.9·dt), then −110·dt; stop below 6; spin damping 3), `isAtRest`, `estimateTravelDistance` |
+| `CollisionManager`  | `overlaps`, `resolve(Pen, Pen)` – segment distance, impulse with restitution 0.8, spin, positional correction           |
+| `CollisionResult`   | Record: collided, impact speed, contact point                                                                           |
 
 **Managers (`manager`)**: `ScoreManager` (start 5, penalty, `buildResult`), `TimerManager` (match countdown), `SoundManager` (generated clips, music loop, listener).
 
@@ -761,28 +775,28 @@ flowchart LR
 
 1. **Startup** – `Main.start` creates `Game`, which builds the scene, loads `css/style.css`, creates the settings and sound manager and shows the **Main Menu**.
 2. **Player Setup** – enter two names and choose two different pen colours.
-3. **Match Setup** – choose 3–15 minutes and press *Start Match*.
+3. **Match Setup** – choose 3–15 minutes and press _Start Match_.
 4. **Match** – `MatchSession` creates the table, pens, engine and renderers. READY / 3 / 2 / 1 / GO, then Player 1's turn. Each turn: aim → shoot → pens move → all stop → next player; timeouts skip turns.
 5. **Scoring during the match** – a pen completely outside the table loses 1 point and respawns with protection.
-6. **Result** – when the match timer ends, `WinnerView` shows the winner or a draw, final score, *Rematch* and *Main Menu*.
+6. **Result** – when the match timer ends, `WinnerView` shows the winner or a draw, final score, _Rematch_ and _Main Menu_.
 
 ---
 
 ## Design Decisions
 
-| Decision | Reason |
-|---|---|
-| `GameEngine` has no drawing code and `MouseController` only converts coordinates | Rules and physics can be unit-tested without JavaFX; the mouse API (`canGrab`, `beginAim`, …) is the only door into the game |
-| Separate **aiming** (`AimState` + `ShootingMechanism`) from **movement** (`PenPhysics`, `GameObject.update`) | Dragging can never move or rotate a pen; physics starts only at release (`Pen.launch`) |
-| `GameEventListener` observer | Sound, effects and on-screen messages react to events without the engine knowing them |
-| `Updatable`, `Renderer`, `Effect`, `View` abstractions | New objects, layers, effects and screens can be added without changing the loops |
-| Capsule pens with a rigid-body impulse | Large pens collide realistically and spin on off-centre hits; the "completely outside the table" rule uses the segment-to-rectangle distance |
-| Physics in sub-steps of at most 1/120 s | Fast pens cannot tunnel through each other |
-| Turn logic in `TurnManager` + `TurnTimer`, phases `AIMING` and `MOVING` | "No new turn while any pen moves" and "10 s only while aiming" become simple rules; works for more than two players |
-| `GameLoop` over `AnimationTimer` with a delta cap | Smooth rendering that stays stable after a long frame |
-| New `MatchSession` for every match | Restart and rematch start clean; handlers and clips are released in `stop()` |
-| Sounds generated in code | The project needs no binary audio assets |
-| Fixed table size, canvas scaled by `MatchView` | Physics values are independent of the window size |
+| Decision                                                                                                     | Reason                                                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GameEngine` has no drawing code and `MouseController` only converts coordinates                             | Rules and physics can be unit-tested without JavaFX; the mouse API (`canGrab`, `beginAim`, …) is the only door into the game                 |
+| Separate **aiming** (`AimState` + `ShootingMechanism`) from **movement** (`PenPhysics`, `GameObject.update`) | Dragging can never move or rotate a pen; physics starts only at release (`Pen.launch`)                                                       |
+| `GameEventListener` observer                                                                                 | Sound, effects and on-screen messages react to events without the engine knowing them                                                        |
+| `Updatable`, `Renderer`, `Effect`, `View` abstractions                                                       | New objects, layers, effects and screens can be added without changing the loops                                                             |
+| Capsule pens with a rigid-body impulse                                                                       | Large pens collide realistically and spin on off-centre hits; the "completely outside the table" rule uses the segment-to-rectangle distance |
+| Physics in sub-steps of at most 1/120 s                                                                      | Fast pens cannot tunnel through each other                                                                                                   |
+| Turn logic in `TurnManager` + `TurnTimer`, phases `AIMING` and `MOVING`                                      | "No new turn while any pen moves" and "10 s only while aiming" become simple rules; works for more than two players                          |
+| `GameLoop` over `AnimationTimer` with a delta cap                                                            | Smooth rendering that stays stable after a long frame                                                                                        |
+| New `MatchSession` for every match                                                                           | Restart and rematch start clean; handlers and clips are released in `stop()`                                                                 |
+| Sounds generated in code                                                                                     | The project needs no binary audio assets                                                                                                     |
+| Fixed table size, canvas scaled by `MatchView`                                                               | Physics values are independent of the window size                                                                                            |
 
 ---
 
@@ -805,16 +819,16 @@ flowchart LR
 
 The test sources are in `src/test/java/com/penfight`:
 
-| Test class | Covers |
-|---|---|
-| `model/Vector2DTest`, `model/GeometryTest` | vector maths, segment distances, angle difference |
-| `model/PenTest`, `model/TableTest` | pen grab test, launch, respawn, heavy vs standard, outside-table rule |
-| `physics/ShootingMechanismTest` | direction, proportional power, clamping, minimum drag, configurable limits |
-| `physics/PenPhysicsTest` | friction, stopping, travel estimate, spin damping |
-| `physics/CollisionManagerTest` | separation, impulse, spin, symmetry, heavy pen |
-| `core/TurnTimerTest`, `core/TurnManagerTest` | 10 s countdown, alternating turns, four-player order |
-| `core/GameEngineTest` | first turn, inactive pen ignored, any-part grab, fixed pen while aiming, shot, turn switch, timeout, pause, scoring, match end |
-| `manager/ScoreManagerTest`, `manager/TimerManagerTest` | scoring and match timer |
+| Test class                                             | Covers                                                                                                                         |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `model/Vector2DTest`, `model/GeometryTest`             | vector maths, segment distances, angle difference                                                                              |
+| `model/PenTest`, `model/TableTest`                     | pen grab test, launch, respawn, heavy vs standard, outside-table rule                                                          |
+| `physics/ShootingMechanismTest`                        | direction, proportional power, clamping, minimum drag, configurable limits                                                     |
+| `physics/PenPhysicsTest`                               | friction, stopping, travel estimate, spin damping                                                                              |
+| `physics/CollisionManagerTest`                         | separation, impulse, spin, symmetry, heavy pen                                                                                 |
+| `core/TurnTimerTest`, `core/TurnManagerTest`           | 10 s countdown, alternating turns, four-player order                                                                           |
+| `core/GameEngineTest`                                  | first turn, inactive pen ignored, any-part grab, fixed pen while aiming, shot, turn switch, timeout, pause, scoring, match end |
+| `manager/ScoreManagerTest`, `manager/TimerManagerTest` | scoring and match timer                                                                                                        |
 
 ```bash
 mvn test
@@ -824,13 +838,13 @@ mvn test
 
 ## Challenges and Solutions
 
-| Challenge | Solution |
-|---|---|
-| **Multiplayer flow** – only one player may shoot at a time | One `TurnManager` decides who may shoot; input for the other player's pen is ignored |
-| **Movement and collisions** – fast pens could pass through each other | Physics runs in small sub-steps (at most 1/120 s); capsule collisions use segment distances and an impulse with restitution |
-| **Turn timing** – turns must not overlap with moving pens, and a player may stall | Turns change only after all pens have stopped; the 10-second timer runs only while aiming and a timeout skips the turn |
-| **Aiming without moving the pen** – dragging must not push or rotate the pen | Aiming (`AimState` + `ShootingMechanism`) is separate from movement (`PenPhysics`); the pen is launched only on release, verified by a unit test |
-| **Running without an audio device** – the game must not crash | Sounds are generated in code, and `SoundManager` disables its clips if no audio device exists |
+| Challenge                                                                         | Solution                                                                                                                                         |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Multiplayer flow** – only one player may shoot at a time                        | One `TurnManager` decides who may shoot; input for the other player's pen is ignored                                                             |
+| **Movement and collisions** – fast pens could pass through each other             | Physics runs in small sub-steps (at most 1/120 s); capsule collisions use segment distances and an impulse with restitution                      |
+| **Turn timing** – turns must not overlap with moving pens, and a player may stall | Turns change only after all pens have stopped; the 10-second timer runs only while aiming and a timeout skips the turn                           |
+| **Aiming without moving the pen** – dragging must not push or rotate the pen      | Aiming (`AimState` + `ShootingMechanism`) is separate from movement (`PenPhysics`); the pen is launched only on release, verified by a unit test |
+| **Running without an audio device** – the game must not crash                     | Sounds are generated in code, and `SoundManager` disables its clips if no audio device exists                                                    |
 
 ---
 
