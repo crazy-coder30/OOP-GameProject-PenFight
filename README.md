@@ -24,11 +24,11 @@ The project is written in **Java 21 with JavaFX 21** as an **Object-Oriented Pro
 
 <div align="center">
 
-<a href="docs/videos/PenFight_Presentation_3min_small.mp4">
-  <img src="docs/screenshots/video-thumbnail.png" alt="Watch the PenFight project presentation (3 minutes)" width="800">
-</a>
 
-**[▶ Watch the project presentation (3:00)](docs/videos/PenFight_Presentation_3min_small.mp4)**
+
+https://github.com/user-attachments/assets/f17f1243-27f2-4e83-bd5d-8eba2bbd4bc8
+
+
 
 </div>
 
